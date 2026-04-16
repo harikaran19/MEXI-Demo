@@ -1,11 +1,12 @@
 import React from 'react';
 import BizImpactGrid from './BizImpactGrid';
+import KPITargets from './KPITargets';
 import PrioritySignalStack from './PrioritySignalStack';
 import CrossFunctionHealth from './CrossFunctionHealth';
 import RisksChanged from './RisksChanged';
 import Watchlist from './Watchlist';
 
-export default function LeftPanel({ leftPanelOpen, roleData, SIGNALS, openPanel, showToast, openBrief, openAllSignalsPanel, openBizCard, watchlist, unfollowEntity }) {
+export default function LeftPanel({ leftPanelOpen, roleData, SIGNALS, openPanel, showToast, openBrief, openAllSignalsPanel, openBizCard, openFuncCard, watchlist, unfollowEntity }) {
   return (
     <aside className="left-panel" style={{ transform: leftPanelOpen ? 'translateX(0)' : 'translateX(-100%)', pointerEvents: leftPanelOpen ? 'auto' : 'none' }}>
       <BizImpactGrid 
@@ -15,6 +16,8 @@ export default function LeftPanel({ leftPanelOpen, roleData, SIGNALS, openPanel,
         openBizCard={openBizCard}
       />
 
+      <KPITargets openPanel={openPanel} />
+
       <PrioritySignalStack 
         roleData={roleData} 
         SIGNALS={SIGNALS} 
@@ -23,7 +26,7 @@ export default function LeftPanel({ leftPanelOpen, roleData, SIGNALS, openPanel,
       />
 
       <CrossFunctionHealth 
-        openPanel={openPanel} 
+        openFuncCard={openFuncCard}
         showToast={showToast} 
       />
 

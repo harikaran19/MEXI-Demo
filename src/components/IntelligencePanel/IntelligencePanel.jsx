@@ -6,7 +6,7 @@ import IPSkeleton from './IPSkeleton';
 export default function IntelligencePanel({
   currentPanelSig, panelMode, activeTab, setActiveTab,
   SIGNALS, closePanel, togglePanelMode, showToast, followFromChat, setChatInputTrigger,
-  originBizCard, onBackToBiz
+  originBizCard, onBackToBiz, originFuncCard, onBackToFunc, originAllSignals, onBackToAllSignals
 }) {
   const [contentKey, setContentKey] = useState(0);
   const [headerFlash, setHeaderFlash] = useState(false);
@@ -63,7 +63,7 @@ export default function IntelligencePanel({
   if (!sig || panelMode === 'hidden') return <div className="intel-panel hidden" />;
 
   const badgeCls = sig.sev === 'r' ? 'r' : sig.sev === 'a' ? 'a' : sig.sev === 'g' ? 'g' : 'nd';
-  const badgeLabel = sig.sev === 'r' ? 'T2 — Critical' : sig.sev === 'a' ? 'T1 — Warning' : sig.sev === 'g' ? 'Normal' : 'No Data';
+  const badgeLabel = sig.sev === 'r' ? 'Critical' : sig.sev === 'a' ? 'Warning' : sig.sev === 'g' ? 'Normal' : 'No Data';
   const formatId = (id) => id.startsWith('func_') ? id.replace('func_', '').toUpperCase() + ' · ' + sig.proc : id + ' · ' + sig.proc;
 
   return (
@@ -85,6 +85,10 @@ export default function IntelligencePanel({
         headerFlash={headerFlash}
         originBizCard={originBizCard}
         onBackToBiz={onBackToBiz}
+        originFuncCard={originFuncCard}
+        onBackToFunc={onBackToFunc}
+        originAllSignals={originAllSignals}
+        onBackToAllSignals={onBackToAllSignals}
       />
 
       <div style={{ flex: 1, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>

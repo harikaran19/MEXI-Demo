@@ -1,93 +1,85 @@
-import { useApp } from '../../context/AppContext'
+import React from 'react';
+import { useApp } from '../../context/AppContext';
 
-export default function ExecBriefModal() {
-    const { showExecBrief, setShowExecBrief } = useApp()
-    if (!showExecBrief) return null
+export default function ExecBriefModal({ openPanel }) {
+  const { showExecBrief, setShowExecBrief } = useApp();
+  if (!showExecBrief) return null;
 
-    const today = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+  const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
-    return (
-        <div className="modal-overlay" onClick={() => setShowExecBrief(false)}>
-            <div className="modal exec-brief-modal eb-compact" onClick={e => e.stopPropagation()}>
+  return (
+    <div style={{ position: 'fixed', inset: 0, zIndex: 800, background: 'rgba(6,46,42,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}
+      onClick={() => setShowExecBrief(false)}>
+      <div style={{ width: '520px', borderRadius: '20px', background: '#fff', boxShadow: '0 24px 64px rgba(0,0,0,0.25)', overflow: 'hidden' }}
+        onClick={e => e.stopPropagation()}>
 
-                {/* Header */}
-                <div className="eb-hdr">
-                    <div className="eb-hdr-left">
-                        <div className="eb-hdr-title">EXECUTIVE BRIEF</div>
-                        <div className="eb-hdr-date">Veejei Automation · {today} · Operational Summary</div>
-                    </div>
-                    <button className="modal-close" onClick={() => setShowExecBrief(false)}>✕</button>
-                </div>
-
-                {/* Status bar */}
-                <div className="eb-status-bar">
-                    <div className="eb-status-badge eb-badge-r">
-                        <span className="eb-badge-dot"></span>
-                        OVERALL OPERATIONS: SYSTEM UNDER STRESS
-                    </div>
-                    <div className="eb-session-delta">Risk Increase: ₹82L vs prev session</div>
-                </div>
-
-                {/* Intelligence Strip */}
-                <div className="eb-intel-strip">
-                    <div className="eb-intel-cell eb-intel-r">
-                        <div className="eb-intel-num">7</div>
-                        <div className="eb-intel-lbl">CRITICAL SIGNALS</div>
-                    </div>
-                    <div className="eb-intel-cell eb-intel-a">
-                        <div className="eb-intel-num">170</div>
-                        <div className="eb-intel-lbl">OVERDUE ORDERS</div>
-                    </div>
-                    <div className="eb-intel-cell eb-intel-r">
-                        <div className="eb-intel-num">535d</div>
-                        <div className="eb-intel-lbl">MAX OVERDUE DAYS</div>
-                    </div>
-                    <div className="eb-intel-cell eb-intel-a">
-                        <div className="eb-intel-num">3</div>
-                        <div className="eb-intel-lbl">EXPIRED ASSET COVER</div>
-                    </div>
-                </div>
-
-                {/* Top Risks */}
-                <div className="eb-risks">
-                    <div className="eb-block-label">PRIORITY OPERATIONAL RISKS</div>
-                    <div className="eb-risk-row">
-                        <span className="eb-risk-dot r"></span>
-                        <span className="eb-risk-text">
-                            <strong>Service Level Failure:</strong> 170 orders overdue. Critical delays on Toshiba (323d), Rotzler (504d), and Bull Machine (535d). OTD Rate currently at 58.3% against IATF 95% target.
-                        </span>
-                    </div>
-                    <div className="eb-risk-row">
-                        <span className="eb-risk-dot r"></span>
-                        <span className="eb-risk-text">
-                            <strong>Production Bottleneck:</strong> Order completion rate at 7.5% volume. 344 work orders stalled; machine fleet utilization currently at 43.4% against designed throughput.
-                        </span>
-                    </div>
-                    <div className="eb-risk-row">
-                        <span className="eb-risk-dot a"></span>
-                        <span className="eb-risk-text">
-                            <strong>Customer Concentration:</strong> ₹843L total exposure within Bonfiglioli order book. Current status stable, however fleet-wide OTD slippage creates high risk for contractual penalties.
-                        </span>
-                    </div>
-                </div>
-
-                {/* Directives */}
-                <div className="eb-actions">
-                    <div className="eb-block-label">MANAGEMENT DIRECTIVES</div>
-                    <div className="eb-action-pills">
-                        <div className="eb-pill">Direct escalation: Toshiba, Rotzler, Bull Machine</div>
-                        <div className="eb-pill">Ring-fence Bonfiglioli work orders</div>
-                        <div className="eb-pill">Restrict new BTPL WO releases</div>
-                        <div className="eb-pill">OEM review for expired machine cover</div>
-                    </div>
-                </div>
-
-                {/* Footer */}
-                <div className="eb-footer">
-                    <button className="btn-cancel" onClick={() => setShowExecBrief(false)}>CLOSE</button>
-                    <button className="btn-save">DOWNLOAD PDF</button>
-                </div>
-            </div>
+        {/* Header */}
+        <div style={{ padding: '20px 24px 16px', borderBottom: '1px solid var(--bd)', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+          <div>
+            <div style={{ fontFamily: 'var(--f-primary)', fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginBottom: '3px' }}>Good morning, Alagan</div>
+            <div style={{ fontFamily: 'var(--f-body)', fontSize: '11px', color: 'var(--ink-4)' }}>{dateStr} · {timeStr}</div>
+          </div>
+          <button onClick={() => setShowExecBrief(false)} style={{ background: 'var(--canvas)', border: '1px solid var(--bd-2)', borderRadius: '50%', width: '28px', height: '28px', cursor: 'pointer', fontSize: '13px', color: 'var(--ink-4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
         </div>
-    )
+
+        {/* Today's Top 3 Actions */}
+        <div style={{ padding: '16px 24px', borderBottom: '1px solid var(--bd)' }}>
+          <div style={{ fontFamily: 'var(--f-body)', fontSize: '9px', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-4)', marginBottom: '12px' }}>
+            Today's Top 3 Actions
+          </div>
+          {[
+            { n: 1, text: 'MD-level calls — Toshiba (323d), Rotzler (504d), Bull Machine (535d)', tag: '₹247L at risk', sig: 'D5.01' },
+            { n: 2, text: 'Freeze new BTPL WO releases — 196 WOs at 8.8% completion', tag: '₹424L exposure', sig: 'P3.04' },
+            { n: 3, text: 'Escalate 3 repeat-offender suppliers to MD level', tag: '₹180L supply risk', sig: 'S1.01' },
+          ].map(a => (
+            <div key={a.n}
+              onClick={() => { setShowExecBrief(false); openPanel(a.sig, 'actions'); }}
+              style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '10px', cursor: 'pointer', borderRadius: '8px', padding: '4px', transition: 'background .12s' }}
+              onMouseEnter={e => e.currentTarget.style.background = 'var(--canvas)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+            >
+              <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: 'var(--accent-5)', border: '1px solid var(--primary-bd)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--f-mono)', fontSize: '9px', fontWeight: 700, color: 'var(--primary-dark)', flexShrink: 0, marginTop: '2px' }}>{a.n}</div>
+              <div>
+                <div style={{ fontFamily: 'var(--f-body)', fontSize: '13px', color: 'var(--ink)', lineHeight: 1.5 }}>{a.text}</div>
+                <div style={{ fontFamily: 'var(--f-body)', fontSize: '10px', color: 'var(--critical)', marginTop: '1px', fontWeight: 600 }}>{a.tag}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Risk Increased */}
+        <div style={{ padding: '14px 24px', borderBottom: '1px solid var(--bd)', background: '#FFF4F1' }}>
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+            <span style={{ fontSize: '14px', flexShrink: 0 }}>⚡</span>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontFamily: 'var(--f-body)', fontSize: '9px', fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', color: '#C0300A', marginBottom: '4px' }}>Risk Increased</div>
+              <div style={{ fontFamily: 'var(--f-body)', fontSize: '12px', color: 'var(--ink-2)', lineHeight: 1.5, marginBottom: '8px' }}>Supplier V1001 confirmed further delay. Exposure ₹42L → ₹48L. 10 orders impacted (was 8).</div>
+              <button onClick={() => { setShowExecBrief(false); openPanel('S1.01', 'what'); }} style={{ fontFamily: 'var(--f-body)', fontSize: '11px', fontWeight: 700, padding: '4px 12px', borderRadius: 'var(--r-pill)', background: '#C0300A', color: '#fff', border: 'none', cursor: 'pointer' }}>View →</button>
+            </div>
+          </div>
+        </div>
+
+        {/* Escalation */}
+        <div style={{ padding: '14px 24px', borderBottom: '1px solid var(--bd)', background: '#FFFBEB' }}>
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+            <span style={{ fontSize: '14px', flexShrink: 0 }}>⚠</span>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontFamily: 'var(--f-body)', fontSize: '9px', fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', color: '#A16207', marginBottom: '4px' }}>Escalation</div>
+              <div style={{ fontFamily: 'var(--f-body)', fontSize: '12px', color: 'var(--ink-2)', lineHeight: 1.5, marginBottom: '8px' }}>No update on "Expedite 8 orders" — assigned 2 days ago. ₹42.5L at risk.</div>
+              <button onClick={() => { setShowExecBrief(false); openPanel('P3.04', 'actions'); }} style={{ fontFamily: 'var(--f-body)', fontSize: '11px', fontWeight: 700, padding: '4px 12px', borderRadius: 'var(--r-pill)', background: '#A16207', color: '#fff', border: 'none', cursor: 'pointer' }}>Escalate?</button>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div style={{ padding: '12px 24px', display: 'flex', gap: '16px', alignItems: 'center' }}>
+          <span style={{ fontFamily: 'var(--f-body)', fontSize: '11px', color: 'var(--normal)', fontWeight: 600 }}>✓ ₹12L resolved</span>
+          <span style={{ fontFamily: 'var(--f-body)', fontSize: '11px', color: 'var(--warn)', fontWeight: 600 }}>↑ 2 worsened</span>
+          <span style={{ fontFamily: 'var(--f-body)', fontSize: '11px', color: 'var(--primary)', fontWeight: 600 }}>⚡ 1 new</span>
+        </div>
+      </div>
+    </div>
+  );
 }

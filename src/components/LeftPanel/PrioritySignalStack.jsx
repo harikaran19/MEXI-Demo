@@ -19,14 +19,16 @@ export default function PrioritySignalStack({ roleData, SIGNALS, openPanel, open
         <div className="stack-hdr-right">
           <span className="stack-count">
             <span style={{ color: 'var(--critical)', fontWeight: 700 }}>
-              {topCritical.length}/{critSigs.length} critical
+              {critSigs.length} critical
             </span>
-            <span style={{ color: 'var(--ink-4)', margin: '0 4px' }}>·</span>
+            <span style={{ color: 'var(--ink-4)', margin: '0 4px' }}>,</span>
             <span style={{ color: 'var(--warn)', fontWeight: 600 }}>
               {warnSigs.length} warning
             </span>
           </span>
-          <div className="stack-view-all" onClick={openAllSignalsPanel}><span>Active Signals →</span></div>
+          <div className="stack-view-all" onClick={openAllSignalsPanel}>
+            <span>{allSigs.length} active signals →</span>
+          </div>
         </div>
       </div>
       <div className="signal-stack">
@@ -36,21 +38,25 @@ export default function PrioritySignalStack({ roleData, SIGNALS, openPanel, open
           const rank = index + 1;
 
           return (
-            <div key={id} className={`psc rank-${rank}`} data-sig={id}>
+            <div key={id} className={`psc sev-${s.sev}`} data-sig={id}
+              onClick={() => openPanel(id, 'what')}
+              style={{ cursor: 'pointer', position: 'relative' }}
+            >
               <div className="psc-top-bar"></div>
               <div className="psc-body">
                 <div className="psc-row1">
                   <div className="psc-rank-badge">
                     <span className="psc-rank-num">#{rank}</span>
-                    <span className="psc-sev r"><span className="psc-sev-dot"></span>Critical</span>
+                    <span className={`psc-sev ${s.sev}`}><span className="psc-sev-dot"></span>{s.sev === 'r' ? 'Critical' : s.sev === 'a' ? 'Warning' : 'Normal'}</span>
                   </div>
-                  <span className="psc-impact">{s.impact}</span>
+                  {/* Expand icon top-right */}
+                  <span style={{ color: 'var(--primary)', fontSize: '13px', opacity: 0.7 }}>⤢</span>
                 </div>
                 <div className="psc-name">{s.name}</div>
                 <div className="psc-proc">{s.proc}</div>
-                <div className="psc-actions">
-                  <div className="psc-btn why" onClick={() => openPanel(id, 'what')}>What</div>
-                  <div className="psc-btn act" onClick={() => openPanel(id, 'ask')}>Ask</div>
+                {/* Impact value bottom-right */}
+                <div style={{ textAlign: 'right', marginTop: '2px' }}>
+                  <span className="psc-impact">{s.impact}</span>
                 </div>
               </div>
             </div>

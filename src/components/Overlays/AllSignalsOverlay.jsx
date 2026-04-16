@@ -23,11 +23,11 @@ export function AllSignalsOverlay({ isOpen, onClose, roleData, SIGNALS, openPane
           <div className="asp-hdr-left">
             <div className="asp-title">All Signals</div>
             <div className="asp-subtitle">
-              <span style={{ color: 'var(--critical)', fontWeight: 700 }}>{critCount} critical</span>
-              <span style={{ color: 'var(--ink-4)', margin: '0 6px' }}>·</span>
-              <span style={{ color: 'var(--warn)', fontWeight: 600 }}>{warnCount} warning</span>
-              <span style={{ color: 'var(--ink-4)', margin: '0 6px' }}>·</span>
-              <span style={{ color: 'var(--normal)', fontWeight: 600 }}>{normCount} normal</span>
+              <span style={{ color: '#FF4D4D', fontWeight: 800, fontSize: '11px', letterSpacing: '.06em', textTransform: 'uppercase' }}>{critCount} Critical</span>
+              <span style={{ color: 'rgba(255,255,255,0.4)', margin: '0 8px' }}>·</span>
+              <span style={{ color: '#F5A623', fontWeight: 800, fontSize: '11px', letterSpacing: '.06em', textTransform: 'uppercase' }}>{warnCount} Warning</span>
+              <span style={{ color: 'rgba(255,255,255,0.4)', margin: '0 8px' }}>·</span>
+              <span style={{ color: '#4CD964', fontWeight: 800, fontSize: '11px', letterSpacing: '.06em', textTransform: 'uppercase' }}>{normCount} Normal</span>
             </div>
           </div>
           <div className="asp-close" onClick={onClose}>✕</div>
@@ -54,7 +54,7 @@ export function AllSignalsOverlay({ isOpen, onClose, roleData, SIGNALS, openPane
             const globalRank = allSigs.indexOf(id) + 1;
 
             return (
-              <div key={id} className="asp-row" onClick={() => { onClose(); openPanel(id); }}>
+              <div key={id} className="asp-row" onClick={() => { onClose(); openPanel(id, 'what', null, null, true); }}>
                 <div className="asp-rank">#{globalRank}</div>
                 <div className="asp-dot" style={{ background: color }}></div>
                 <div className="asp-info">

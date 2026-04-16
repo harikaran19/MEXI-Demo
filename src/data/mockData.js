@@ -64,6 +64,7 @@ export const BIZ_IMPACT_CARDS = [
   {
     id: 'revenue-at-risk',
     label: 'Revenue at Risk',
+    shortLabel: 'Revenue at Risk',
     value: '₹924L',
     delta: '↑ ₹82L',
     deltaDir: 'r',
@@ -71,10 +72,10 @@ export const BIZ_IMPACT_CARDS = [
     color: 'r',
     totalNote: 'Aggregated across 4 contributing signals',
     breakdown: [
-      { sigId: 'D5.01', contribution: '₹497L', pct: 54, label: 'OTD Collapse — overdue order value', sev: 'r' },
-      { sigId: 'P3.04', contribution: '₹184L', pct: 20, label: 'Production WO backlog risk', sev: 'r' },
-      { sigId: 'S1.01', contribution: '₹148L', pct: 16, label: 'Supplier delivery failure', sev: 'r' },
-      { sigId: 'D5.08', contribution: '₹95L*', pct: 10, label: 'Bonfiglioli exposure risk*', sev: 'a' }
+      { sigId: 'P3.04', contribution: '₹424L', pct: 46, label: 'Production WO backlog — delivery at risk', sev: 'r' },
+      { sigId: 'D5.01', contribution: '₹247L', pct: 27, label: 'Direct overdue order value — 170 lines', sev: 'r' },
+      { sigId: 'S1.01', contribution: '₹180L', pct: 19, label: 'Inbound supply risk — 9 critical alerts', sev: 'r' },
+      { sigId: 'D5.08', contribution: '₹73L', pct: 8, label: 'Bonfiglioli weighted concentration risk', sev: 'a' }
     ],
     summaryNote: '* Bonfiglioli ₹843L is concentration exposure, currently in health. ₹95L shown is the weighted risk contribution based on Recent Supplier Delays.',
     keyMetrics: [
@@ -87,6 +88,7 @@ export const BIZ_IMPACT_CARDS = [
   {
     id: 'capital-locked',
     label: 'Capital Locked',
+    shortLabel: 'Capital Locked',
     value: '₹77L',
     delta: '↑ ₹12L',
     deltaDir: 'r',
@@ -110,6 +112,7 @@ export const BIZ_IMPACT_CARDS = [
   {
     id: 'margin-impact',
     label: 'Margin Impact',
+    shortLabel: 'Margin Impact',
     value: '1.4%',
     delta: '↑ 0.3%',
     deltaDir: 'r',
@@ -129,28 +132,6 @@ export const BIZ_IMPACT_CARDS = [
     ],
     topAction: 'MD Directive: implement pre-shift check-in protocol to eliminate idle non-operator overhead',
   },
-  {
-    id: 'on-time-delivery',
-    label: 'On-Time Delivery',
-    value: '58.3%',
-    delta: '↓ 4.1%',
-    deltaDir: 'r',
-    desc: 'Fleet-wide average',
-    color: 'r',
-    totalNote: 'Fleet OTD driven by 3 root cause signals',
-    breakdown: [
-      { sigId: 'P3.04', contribution: '↓ 2.4%', pct: 59, label: 'WO completion failure (7.5%) reduces throughput', sev: 'r' },
-      { sigId: 'P3.01', contribution: '↓ 1.2%', pct: 29, label: 'Machine efficiency at 43.4%', sev: 'r' },
-      { sigId: 'S1.01', contribution: '↓ 0.5%', pct: 12, label: 'Supplier delays starving production', sev: 'r' },
-    ],
-    summaryNote: 'Target OTD: 95% (IATF). Current: 58.3%. Gap: 36.7 percentage points. Penalty clauses active.',
-    keyMetrics: [
-      { l: 'Target (IATF)', v: '95%', c: 'g' },
-      { l: 'Current OTD', v: '58.3%', c: 'r' },
-      { l: 'Gap', v: '−36.7%', c: 'r' },
-    ],
-    topAction: 'Freeze new BTPL WOs, prioritise top 20 overdue SOs by value × delay days',
-  },
 ];
 
 export const SIGNALS = {
@@ -160,7 +141,7 @@ export const SIGNALS = {
       table:{h:['Customer','Overdue Orders','Days Oldest','Value'],r:[['Toshiba T&D','8','323d','₹57.8L'],['Sakthi Auto','1','19d','₹41.5L'],['Rotzler','20','504d','₹30.1L'],['Bull Machine','4','535d','₹20.9L']],c:['','r','r','r']}},
     why:{cause:'Production WO completion at 7.5% — machines at 43.4% efficiency cannot meet committed delivery schedules.',impact:'170 orders past delivery date. ₹247L directly at risk. IATF penalty clauses active for automotive customers.',timeline:'OTD has been deteriorating for 6+ months. Oldest overdue: 535 days (Bull Machine). Not a recent issue.',confidence:'high',rec:'Freeze new order commitments until WO backlog is assessed. Priority: Sakthi Auto (6,390 units, 0% delivery).'},
     hyps:[{r:'H1',c:'h1',t:'Production capacity insufficient vs committed book',e:'WO completion 7.5% + fleet efficiency 49.1% — cannot fulfil delivery commitments placed.'},{r:'H2',c:'h1',t:'Chronic overdue never escalated or resolved',e:'Rotzler 504d, Bull Machine 535d, Toshiba 323d — accumulating 6–18 months without MD-level action.'},{r:'H3',c:'h2',t:'IATF penalty threshold breached',e:'At 58.3% OTD vs 95% IATF requirement — all automotive customers at penalty trigger.'}],
-    fvla:{rev:'₹247L',revS:'170 overdue lines · Pending Qty × Unit Price',cap:'—',capS:'',mar:'IATF penalty TBD',marS:'Clause rates need customer contract data'},
+    fvla:{rev:'₹247L',revS:'170 overdue lines · Pending Qty × Unit Price',cap:'—',capS:'',mar:'₹5L/day penalty',marS:'IATF clause rates — automotive customers'},
     acts:[{t:'MD-level calls — Toshiba (323d), Rotzler (504d), Bull Machine (535d)',s:'DETAILED ORDER BOOK · (Today − Delivery Date) for overdue lines'},{t:'Expedite Sakthi Auto SO 579 — 6,390 pcs, 19d overdue, ₹41.5L',s:'DETAILED ORDER BOOK · SO=579 · Pending Qty=6,390'}]},
 
   'P3.04':{name:'Production Order Completion Failure',proc:'Production · Order Execution',sev:'r',val:'7.5%',impact:'₹424L at risk',
@@ -168,7 +149,7 @@ export const SIGNALS = {
       table:{h:['Customer','Open WOs','WO Qty','Produced','%'],r:[['BTPL','196','408,767','35,993','8.8%'],['Armstrong','40','4,634','625','13.5%'],['EQI','25','46,459','7,403','15.9%'],['Prins','21','18,819','2,756','14.6%']],c:['','','','','r']}},
     why:{cause:'Fleet machine efficiency at 43.4% halves effective production capacity. Setting time consuming 53.6% of all non-productive time (130,075 minutes).',impact:'344 WOs open. BTPL alone has 196 WOs at 8.8% completion. Total WO qty 408,767 — only 35,993 produced.',timeline:'WO backlog has been building since October 2025. Not a recent spike — structural capacity shortfall.',confidence:'high',rec:'Freeze new BTPL WO releases immediately. Cross-reference open WOs against 170 overdue SOs to establish priority sequence.'},
     hyps:[{r:'H1',c:'h1',t:'Capacity insufficient for WO load',e:'Fleet efficiency 43.4% vs 75% target. Effective capacity is nearly halved — WO load cannot be absorbed.'},{r:'H2',c:'h2',t:'WO releases without capacity confirmation',e:'344 open WOs — orders released without confirming available machine capacity.'},{r:'H3',c:'h2',t:'Subcon dependency holding WOs open',e:'1,580 subcon GRN transactions for Pre Machining and Drilling — WOs pending subcon return.'}],
-    fvla:{rev:'₹424L',revS:'Production overdue drives delivery failure',cap:'344 WOs stalled',capS:'WIP accumulating in machine shop',mar:'Penalty risk',marS:'Multiple IATF customers affected'},
+    fvla:{rev:'₹424L',revS:'Production overdue drives delivery failure',cap:'344 WOs stalled',capS:'WIP accumulating in machine shop',mar:'₹3.2L/hr lost',marS:'Each hour recovered = ₹3,200 additional output'},
     acts:[{t:'Freeze new BTPL WO releases — 196 WOs at 8.8%',s:'TAI-MACHINE SHOP · Customer=BTPL · Production Qty / WO Qty'},{t:'Priority sequence: cross-ref WOs vs overdue SO lines',s:'DETAILED ORDER BOOK · 170 overdue lines · rank by value × delay days'}]},
 
   'S1.01':{name:'Supplier On-Time Delivery Failure',proc:'Supply · Delivery Performance',sev:'r',val:'71%',impact:'₹180L risk',
@@ -176,7 +157,7 @@ export const SIGNALS = {
       table:{h:['Supplier','OTD %','Delay Pattern','Risk'],r:[['Vendor A (Castings)','58%','4 consecutive periods','Critical'],['Vendor B (Forgings)','63%','3 consecutive periods','Critical'],['Vendor C (Fasteners)','74%','3 consecutive periods','High'],['Vendor D (Sheet Metal)','82%','Occasional','Medium']],c:['','r','','']}},
     why:{cause:'3 vendors missing delivery dates for 3+ consecutive periods. No supplier performance escalation has been triggered.',impact:'₹180L inbound supply risk. 9 critical alerts active. Planning disruptions cascading into production.',timeline:'Repeat offenders identified across 3–4 consecutive periods. Pattern has been visible for months.',confidence:'high',rec:'MD-level review of 3 repeat-offender vendors. Issue 30-day performance improvement notice.'},
     hyps:[{r:'H1',c:'h1',t:'3 repeat-offender vendors not escalated',e:'Same vendors missing dates for 3+ periods — no SRM escalation process triggered.'},{r:'H2',c:'h2',t:'Lead time master data too optimistic',e:'MARC planned delivery times not reflecting actual GR history.'},{r:'H3',c:'h3',t:'No safety stock buffer for critical materials',e:'Zero buffer means any supplier delay hits production immediately.'}],
-    fvla:{rev:'₹180L',revS:'Inbound supply risk across 9 critical alerts',cap:'—',capS:'',mar:'Emergency premium risk',marS:'Rush orders to alternate suppliers'},
+    fvla:{rev:'₹180L',revS:'Inbound supply risk across 9 critical alerts',cap:'—',capS:'',mar:'8–15% premium',marS:'Rush orders from spot market — est. ₹6L extra cost'},
     acts:[{t:'Escalate 3 repeat-offender vendors to MD level',s:'Same vendors: 4, 3, 3 consecutive periods of missed delivery'},{t:'Align MARC lead times to actual GR history',s:'Planned vs actual delivery time comparison — SAP MARC vs EKBE'}]},
 
   'P3.01':{name:'Machine Efficiency — Fleet Collapse',proc:'Production · Work Centre · Capacity',sev:'r',val:'43.4%',impact:'₹77L locked',
@@ -184,7 +165,7 @@ export const SIGNALS = {
       table:{h:['Machine','Avg Efficiency','Total Downtime','Status'],r:[['HMC01','35.6%','13,081 min','Critical'],['HMC02','35.9%','13,081 min','Critical'],['VTL06','44.9%','14,793 min','Poor'],['VMC05','49.6%','14,534 min','Poor'],['VTL04','52.0%','12,383 min','Low']],c:['','r','','']}},
     why:{cause:'Setting time consuming 130,075 minutes — 53.6% of all non-productive time. Fleet-wide, not isolated. Operator availability gaps add further 22,339 minutes (9.2%).',impact:'4,042 hours of non-productive time. ₹77L in capital locked — machines absorbing overhead with zero output.',timeline:'Efficiency has been below 60% fleet-wide since October 2025. Consistent pattern, not a spike.',confidence:'high',rec:'Initiate SMED programme targeting top 5 machine-operation combinations. Audit operator scheduling — 22,339 min of No-Operator time is recoverable immediately.'},
     hyps:[{r:'H1',c:'h1',t:'Setting time dominance — no pre-staging',e:'130,075 min setting = 53.6% of losses. Operators setting up at machine, not pre-staging tools before shift.'},{r:'H2',c:'h2',t:'No-Operator scheduling gap',e:'22,339 min with machine ready but no operator — shift scheduling failure.'},{r:'H3',c:'h3',t:'HMC machines: complex long-setup jobs',e:'Both HMCs at 35–36% — may reflect job mix (heavy castings) requiring disproportionate setup time.'}],
-    fvla:{rev:'—',revS:'Indirect — efficiency loss cascades to delivery',cap:'₹77L absorbed',capS:'4,042 hrs idle machine overhead',mar:'Setting: 2,168 hrs wasted',marS:'Setup cost without saleable output'},
+    fvla:{rev:'—',revS:'Indirect — efficiency loss cascades to delivery',cap:'₹77L absorbed',capS:'4,042 hrs idle machine overhead',mar:'1.4% erosion',marS:'Setup cost without saleable output — ₹22L absorbed'},
     acts:[{t:'SMED programme — top 5 machine-operation combos',s:'Setting = 130,075 min · largest recoverable loss category'},{t:'Operator scheduling audit — next 4 weeks',s:'No Operator = 22,339 min · immediately recoverable'}]},
 
   'M7.19':{name:'Warranty Lapsed — 3 Machines Unprotected',proc:'Maintenance · PM · Warranty',sev:'r',val:'3 machines',impact:'Breakdown unprotected',
@@ -192,7 +173,7 @@ export const SIGNALS = {
       table:{h:['Machine','Model','Expired','Days Out'],r:[['VTL-14','BVL800H','6 Dec 2025','103d'],['VTL-15','BVL800H','8 Dec 2025','101d'],['HMC-02','PRIMA 65','10 Dec 2025','99d']],c:['','','','r']}},
     why:{cause:'Three machines had warranty expire simultaneously in December 2025. Scheduled event — not a surprise. AMC renewal was not actioned.',impact:'Any breakdown on VTL-14, VTL-15, or HMC-02 since December 2025 is at full unprotected repair cost. HMC-02 at 35.9% efficiency is highest breakdown probability.',timeline:'99–103 days unprotected as of today. Window to renew is still open — waiting increases risk daily.',confidence:'high',rec:'Contact OEM immediately for all three machines. HMC-02 AMC renewal first — lowest efficiency in fleet, highest breakdown probability.'},
     hyps:[{r:'H1',c:'h1',t:'AMC renewal not actioned at warranty expiry',e:'Three machines lapsed simultaneously — scheduled event not acted upon. Process failure.'},{r:'H2',c:'h1',t:'HMC-02 breakdown probability is highest',e:'35.9% efficiency + no warranty = degraded machine with no cost protection.'}],
-    fvla:{rev:'—',revS:'Breakdown cost activates on failure',cap:'Full OEM repair — unprotected',capS:'Typical VTL breakdown: ₹2–10L',mar:'HMC-02 stoppage risk',marS:'HMC-02 on critical production path'},
+    fvla:{rev:'—',revS:'Breakdown cost activates on failure',cap:'₹2–10L repair',capS:'Typical VTL breakdown cost unprotected',mar:'₹18K/day idle',marS:'HMC-02 on critical production path'},
     acts:[{t:'Contact OEM for VTL-14, VTL-15, HMC-02 — this week',s:'PM SCHEDULE · Warranty expired Dec 2025 · 99–103 days unprotected'},{t:'HMC-02 AMC renewal first priority',s:'35.9% efficiency + expired cover = highest risk machine in fleet'}]},
 
   'D5.08':{name:'Bonfiglioli Revenue Concentration Risk',proc:'Demand · Key Account',sev:'r',val:'70.6%',impact:'₹843L exposed',
@@ -200,7 +181,7 @@ export const SIGNALS = {
       table:{h:['Customer','Pending Value','Book Share','Overdue'],r:[['Bonfiglioli','₹843L','70.6%','0'],['Toshiba T&D','₹57.8L','4.8%','8'],['Sakthi Auto','₹41.5L','3.5%','1'],['Rotzler','₹30.1L','2.5%','20']],c:['','r','r','r']}},
     why:{cause:'70.6% of total pending order book concentrated in one customer. Fleet OTD at 58.3% — production instability makes any Bonfiglioli miss a near-certainty without active protection.',impact:'₹843L at risk if Bonfiglioli relationship deteriorates. IATF penalties activate on first missed delivery.',timeline:'Concentration has been building. Bonfiglioli has 0 overdue now — window to act is open but closing.',confidence:'med',rec:'Ring-fence all Bonfiglioli WOs in production schedule. Weekly delivery status review. No Bonfiglioli line to slip without MD approval.'},
     hyps:[{r:'H1',c:'h1',t:'Bonfiglioli not ring-fenced in production',e:'OTD at 58.3% fleet-wide — no evidence of Bonfiglioli WO priority protection.'},{r:'H2',c:'h2',t:'Revenue diversification not progressed',e:'70.6% in one customer gives Bonfiglioli extreme pricing and delivery leverage.'}],
-    fvla:{rev:'₹843L at concentration risk',revS:'70.6% of ₹1,193L total pending order book',cap:'—',capS:'',mar:'IATF penalty if any line slips',marS:'Penalty clause rates need configuration'},
+    fvla:{rev:'₹843L at concentration risk',revS:'70.6% of ₹1,193L total pending order book',cap:'—',capS:'',mar:'₹5L/day penalty',marS:'IATF penalty activates on first Bonfiglioli miss'},
     acts:[{t:'Ring-fence Bonfiglioli WOs — MD approval to de-prioritise',s:'DETAILED ORDER BOOK · Customer=Bonfiglioli · SUM(Pending Qty × Unit Price)'},{t:'Weekly delivery status review — Bonfiglioli',s:'0 overdue now — maintain this record · OTD fleet is 58.3%'}]},
 
   'S1.04':{name:'Repeat Supplier Default — No Escalation',proc:'Supply · Supplier Governance',sev:'r',val:'3 vendors',impact:'₹42L exposure',
@@ -208,7 +189,7 @@ export const SIGNALS = {
       table:{h:['Vendor','Defaults','Periods','Status'],r:[['Vendor A (Castings)','4','4 consecutive','No action'],['Vendor B (Forgings)','3','3 consecutive','No action'],['Vendor C (Fasteners)','3','3 consecutive','No action']],c:['','r','r','r']}},
     why:{cause:'Supplier SLA breach protocol not triggered despite 3+ consecutive missed deliveries. Process gap — no automated escalation.',impact:'₹42L of materials at delivery risk. Production planning disrupted for 3 periods consecutively.',timeline:'Pattern established over 3–4 delivery cycles. Earliest breach: Vendor A, Period 1.',confidence:'high',rec:'Issue formal 30-day Performance Improvement Notice to all three vendors. Initiate alternate vendor qualification immediately.'},
     hyps:[{r:'H1',c:'h1',t:'No automated SLA breach alert process',e:'3 vendors, 3+ periods missed — no system trigger for escalation.'},{r:'H2',c:'h2',t:'Procurement team not empowered to escalate',e:'Escalation to MD level requires process trigger that does not exist.'}],
-    fvla:{rev:'₹42L immediate',revS:'Materials at delivery risk',cap:'—',capS:'',mar:'Emergency sourcing premium',marS:'Rush orders from spot market'},
+    fvla:{rev:'₹42L immediate',revS:'Materials at delivery risk',cap:'—',capS:'',mar:'8–15% premium',marS:'Spot market buys — est. ₹4L extra cost'},
     acts:[{t:'Issue 30-day PIP to Vendor A, B, C',s:'Formal notice with specific OTD targets and consequences.'},{t:'Begin alternate qualification — Castings and Forgings',s:'Highest volume, highest risk categories. 60-day qualification.'}]},
 
   // ── WARNING (5) ───────────────────────────────────────────────────────────
@@ -225,7 +206,7 @@ export const SIGNALS = {
       table:{h:['Operation','Sole Vendor','Volume','Risk'],r:[['Turning - 2','MP Tech','1,157 pcs','Critical'],['Pre Mach - 2','MP Tech','502 pcs','Critical'],['Stress Relieving','Sri Vignesh','1,181 pcs','High'],['Drilling - 4','Micro Form','127 pcs','Medium']],c:['','','','r']}},
     why:{cause:'8 subcontracting operations have only one qualified vendor. MP Tech is simultaneously single-source for Turning-2 and Pre Machining-2 — compound dependency.',impact:'Any MP Tech disruption simultaneously stalls two critical operations. 1,659 pcs of output blocked with no alternate routing.',timeline:'Vendor base has not grown with production volume. Structural — not a recent change.',confidence:'high',rec:'Qualify alternate vendor for Turning-2 and Stress Relieving within 60 days. Assess MP Tech capacity and financial health.'},
     hyps:[{r:'H1',c:'h1',t:'Vendor qualification not kept pace with volume',e:'8 single-source ops despite 30,602 pcs/period — vendor development deprioritised.'},{r:'H2',c:'h2',t:'MP Tech is a captive vendor',e:'MP Tech at 20% of total subcon volume AND single-source for 2 ops — pricing leverage lost.'}],
-    fvla:{rev:'1,659 pcs stalled if MP Tech fails',revS:'Turning-2 + Pre Mach-2 simultaneously affected',cap:'No alternate routing',capS:'Zero fallback for 8 critical operations',mar:'Emergency premium TBD',marS:'Alternate vendor rates unknown'},
+    fvla:{rev:'1,659 pcs stalled if MP Tech fails',revS:'Turning-2 + Pre Mach-2 simultaneously affected',cap:'—',capS:'',mar:'15–25% premium',marS:'Emergency alternate vendor rates — est. ₹3L extra'},
     acts:[{t:'Qualify alternate for Turning-2 and Stress Relieving',s:'Highest volume single-source ops · 60-day qualification target'},{t:'MP Tech capacity and financial health check',s:'6,132 pcs (20% of volume) · sole vendor for 2 ops'}]},
 
   'M7.09':{name:'Machine Downtime — VTL06 Highest Risk',proc:'Maintenance · Downtime · Work Centre',sev:'a',val:'14,793 min',impact:'₹8L downtime cost',
@@ -257,7 +238,7 @@ export const SIGNALS = {
     what:{meas:[{l:'Excess Inventory',v:'₹6L',c:'a'},{l:'Coverage vs Plan',v:'+18 days',c:'a'},{l:'Affected SKUs',v:'14 materials',c:'g'}],
       table:{h:['Material Category','Value','Coverage','Status'],r:[['Castings (raw)','₹2.4L','24 days','Excess'],['Forgings','₹1.8L','19 days','Slight excess'],['Fasteners','₹1.1L','15 days','On plan'],['Others','₹0.7L','12 days','On plan']],c:['','a','','']}},
     why:{cause:'18 days excess raw material coverage. Likely driven by safety stock built when supply reliability was lower. Now overcorrected.',impact:'₹6L capital locked in excess raw material. Low severity — does not affect production or delivery.',timeline:'Excess build-up over last 6 weeks. No immediate action required.',confidence:'med',rec:'Monitor for 2 periods. If excess persists, adjust safety stock parameters in SAP to release ₹3–4L of locked capital.'},
-    hyps:[{r:'H1',c:'h3',t:'Safety stock parameters set during supply crisis',e:'Excess inventory = overcorrection from earlier supply shortfall period.'},{r:'H2',c:'h3',t:'Demand forecast reduced without stock drawdown',e:'Order book reduced but raw material purchases continued at higher rate.'}],
+    hyps:[],
     fvla:{rev:'—',revS:'No revenue impact',cap:'₹6L excess',capS:'14 material SKUs · 18 days over plan',mar:'—',marS:''},
     acts:[{t:'Monitor for 2 periods — no immediate action',s:'₹6L excess · low severity · adjust safety stock if persists'},{t:'Review safety stock parameters for 14 SKUs',s:'SAP MARD · Safety Stock field · align to current demand forecast'}]},
 
@@ -274,13 +255,13 @@ export const SIGNALS = {
     what:{meas:[{l:'Active Alerts',v:'6',c:'r'},{l:'Revenue at Risk',v:'₹424L',c:'r'},{l:'Machine Efficiency',v:'43.4%',c:'r'}],table:{h:['Signal','Value','Status'],r:[['WO Completion (P3.04)','7.5%','Critical'],['Machine Efficiency (P3.01)','43.4%','Critical'],['Machine Idle Rate (P3.03)','39.1%','Critical'],['Setup Time (P3.13)','53.6%','Warning'],['Unplanned Downtime (P3.09)','3,921 min','Warning']],c:['','r','']}},
     why:{cause:'Machine fleet running at 43.4% efficiency. Setup time consuming 53.6% of all non-productive time. 344 WOs open with only 7.5% completion.',impact:'₹424L revenue at risk. 170 delivery lines overdue. IATF penalty exposure active.',timeline:'Structural — building since October 2025.',confidence:'high',rec:'Two immediate actions: freeze new BTPL WO releases + initiate SMED setup reduction programme.'},
     hyps:[{r:'H1',c:'h1',t:'Capacity insufficient for WO load',e:'Fleet efficiency at 43.4% means effective capacity is halved.'},{r:'H2',c:'h2',t:'Setting time dominance',e:'130,075 min setting — 53.6% of all losses.'}],
-    fvla:{rev:'₹424L',revS:'Production overdue',cap:'344 WOs stalled',capS:'',mar:'IATF penalty exposure',marS:''},
+    fvla:{rev:'₹424L',revS:'Production overdue',cap:'344 WOs stalled',capS:'',mar:'₹3.2L/hr lost',marS:'Each hour recovered = ₹3,200 output'},
     acts:[{t:'Freeze new BTPL WO releases',s:'196 WOs at 8.8% completion'},{t:'SMED programme — top 5 machine-op combos',s:'Setting = 130,075 min'}]},
   func_supply:{name:'Supply Intelligence',proc:'9 active alerts',sev:'r',val:'₹180L',impact:'9 signals firing',
     what:{meas:[{l:'Active Alerts',v:'9',c:'r'},{l:'Revenue at Risk',v:'₹180L',c:'r'},{l:'Supplier OTD',v:'71%',c:'r'}],table:{h:['Signal','Value','Status'],r:[['Supplier OTD (S1.01)','71%','Critical'],['Repeat Offenders (S1.04)','3 vendors','Critical'],['Reliability (S1.16)','69%','Warning'],['Invoice Block (S1.17)','12.4%','Warning']],c:['','r','']}},
     why:{cause:'3 repeat-offender vendors missing delivery dates for 3+ consecutive periods. No escalation triggered.',impact:'₹180L inbound supply risk. 9 critical alerts. Planning disruptions cascading into production.',timeline:'Repeat pattern visible for 3–4 periods.',confidence:'high',rec:'MD-level review of 3 repeat offenders. Issue 30-day performance improvement notice.'},
     hyps:[{r:'H1',c:'h1',t:'Repeat vendors not escalated',e:'Same vendors missing for 3+ periods with no response.'}],
-    fvla:{rev:'₹180L',revS:'Inbound supply risk',cap:'—',capS:'',mar:'Emergency premium risk',marS:''},
+    fvla:{rev:'₹180L',revS:'Inbound supply risk',cap:'—',capS:'',mar:'8–15% premium',marS:'Emergency sourcing cost'},
     acts:[{t:'Escalate 3 repeat-offender vendors',s:'4, 3, 3 consecutive periods of missed delivery'}]},
   func_vendor:{name:'Vendor / Subcon Intelligence',proc:'3 active alerts',sev:'a',val:'₹42L',impact:'3 signals firing',
     what:{meas:[{l:'Active Warnings',v:'3',c:'a'},{l:'Risk Exposure',v:'₹42L',c:'a'},{l:'Single-Source Ops',v:'8',c:'r'}],table:{h:['Signal','Value','Status'],r:[['Single-Source (V2.07)','8 ops','Critical'],['Concentration (V2.06)','53.5%','Warning'],['Avg Delay (V2.01)','4.2 days','Warning']],c:['','r','']}},
@@ -292,7 +273,7 @@ export const SIGNALS = {
     what:{meas:[{l:'Active Alerts',v:'4',c:'r'},{l:'OTD Rate',v:'58.3%',c:'r'},{l:'Overdue Lines',v:'170',c:'r'}],table:{h:['Signal','Value','Status'],r:[['OTD (D5.01)','58.3%','Critical'],['Past-Due Count (D5.03)','170 lines','Critical'],['Concentration (D5.08)','70.6%','Critical'],['Revenue at Risk (D5.06)','₹924L','Warning']],c:['','r','']}},
     why:{cause:'170 orders past delivery date. Oldest: 535 days (Bull Machine). Production cannot fulfil commitments.',impact:'₹924L revenue at risk. IATF penalties active. Bonfiglioli ₹843L at concentration risk.',timeline:'OTD deteriorating for 6+ months.',confidence:'high',rec:'MD calls this week for Toshiba, Rotzler, Bull Machine. Ring-fence Bonfiglioli production.'},
     hyps:[{r:'H1',c:'h1',t:'Production cannot meet delivery commitments',e:'WO completion 7.5% vs order backlog.'}],
-    fvla:{rev:'₹924L',revS:'Overdue orders + concentration risk',cap:'—',capS:'',mar:'IATF penalty TBD',marS:''},
+    fvla:{rev:'₹924L',revS:'Overdue orders + concentration risk',cap:'—',capS:'',mar:'₹5L/day penalty',marS:'IATF clause active'},
     acts:[{t:'MD calls — Toshiba, Rotzler, Bull Machine',s:'323d, 504d, 535d overdue respectively'}]},
   func_inventory:{name:'Inventory Intelligence',proc:'2 active signals',sev:'a',val:'₹28L',impact:'Partial data',
     what:{meas:[{l:'Active Warnings',v:'2',c:'a'},{l:'WIP Completion',v:'7.5%',c:'r'},{l:'Pending Value',v:'₹119Cr',c:'a'}],table:{h:['Signal','Value','Status'],r:[['WIP Completion (I4.19)','7.5%','Warning'],['FG vs Backlog (I4.15)','₹119Cr','Warning'],['Safety Stock (I4.01)','No data','No data'],['Days of Supply (I4.02)','No data','No data']],c:['','r','']}},
@@ -302,7 +283,7 @@ export const SIGNALS = {
     acts:[{t:'Add MARD and MARC to SAP extract',s:'Required for 18 of 26 inventory signals'}]},
   func_quality:{name:'Quality Intelligence',proc:'No data available',sev:'nd',val:'—',impact:'24 signals pending',
     what:{meas:[{l:'Active Alerts',v:'0',c:'nd'},{l:'Data Status',v:'No QM data',c:'nd'},{l:'Signals Ready',v:'24 pending',c:'nd'}],table:{h:['Data Required','SAP Table','Unlocks'],r:[['Inspection lots','QALS','Q6.01, Q6.02, Q6.04, Q6.15'],['Inspection results','QAMV','Q6.01, Q6.02, Q6.03'],['Defect codes','QMFE','Q6.05, Q6.07, Q6.20'],['Quality notifications','QMEL','Q6.06, Q6.08, Q6.09']],c:['','','']}},
-    why:{cause:'SAP QM module data (QALS, QAMV, QMFE, QMEL) not in current Veejei extract.',impact:'24 quality signals completely blind.',timeline:'Data gap exists from initial extract.',confidence:'low',rec:'Include QALS and QAMV in next SAP data extract as highest priority.'},
+    why:{cause:'SAP QM module data (QALS, QAMV, QMFE, QMEL) not in current extract.',impact:'24 quality signals completely blind.',timeline:'Data gap exists from initial extract.',confidence:'low',rec:'Include QALS and QAMV in next SAP data extract as highest priority.'},
     hyps:[{r:'H1',c:'h1',t:'QM module not included in extract',e:'All quality signals require QALS/QAMV — neither in file.'}],
     fvla:{rev:'—',revS:'Cannot assess quality exposure',cap:'—',capS:'',mar:'—',marS:''},
     acts:[{t:'Include QALS and QAMV in next SAP extract',s:'Unlocks all 24 quality signals'},{t:'Confirm SAP QM module activation status',s:'Required before extract'}]},
@@ -310,8 +291,42 @@ export const SIGNALS = {
     what:{meas:[{l:'Warranty Expired',v:'3',c:'r'},{l:'PM Compliance',v:'85%',c:'a'},{l:'Highest Downtime',v:'VTL06',c:'a'}],table:{h:['Signal','Value','Status'],r:[['Warranty Lapsed (M7.19)','3 machines','Critical'],['Top Downtime (M7.09)','14,793 min','Warning'],['PM Compliance (M7.01)','85%','Warning'],['OEE (M7.07)','No data','No data']],c:['','r','']}},
     why:{cause:'VTL-14, VTL-15, HMC-02 warranty expired December 2025. HMC-02 at 35.9% efficiency is highest breakdown risk.',impact:'Any breakdown on these 3 machines is fully unprotected.',timeline:'99–103 days unprotected as of today.',confidence:'high',rec:'Contact OEM this week. HMC-02 AMC renewal first.'},
     hyps:[{r:'H1',c:'h1',t:'AMC renewal not actioned',e:'Three machines lapsed simultaneously — scheduled event not acted on.'}],
-    fvla:{rev:'—',revS:'Activates on breakdown',cap:'Full OEM repair unprotected',capS:'₹2–10L per VTL breakdown',mar:'HMC-02 production halt risk',marS:''},
+    fvla:{rev:'—',revS:'Activates on breakdown',cap:'₹2–10L repair',capS:'Per VTL breakdown unprotected',mar:'₹18K/day idle',marS:'HMC-02 on critical production path'},
     acts:[{t:'OEM contact for VTL-14, VTL-15, HMC-02',s:'All expired Dec 2025 · 99–103 days unprotected'},{t:'HMC-02 first — lowest efficiency + no cover',s:'35.9% avg efficiency · highest breakdown probability'}]},
+  // ── KPI SIGNALS ──────────────────────────────────────────────────────────
+  'KPI.OTIF': {
+    name: 'OTIF — On-Time In-Full Delivery', proc: 'Operations · Delivery Performance', sev: 'r', val: '68%', impact: '-7 pts vs target',
+    what: {
+      meas: [{ l: 'Current', v: '68%', c: 'r' }, { l: 'Target', v: '75%', c: 'g' }, { l: 'Gap', v: '-7 pts', c: 'r' }],
+      table: { h: ['Contributing Signal', 'Function', 'Impact', 'Status'], r: [['S1.01 · Supplier GR Delay', 'Supply', '₹42L', 'Critical'], ['D5.01 · Revenue Risk Delivery', 'Demand', '₹42.5L', 'Critical'], ['P3.04 · Component Shortage', 'Production', '₹27L', 'Warning'], ['P3.01 · Order Overdue', 'Production', '₹18L', 'Warning'], ['D5.09 · Promise Gap', 'Demand', '₹15.75L', 'Warning']], c: ['', '', 'r', ''] }
+    },
+    why: { cause: 'OTD at 58.3% — 170 orders past committed delivery date. Supplier delays and production WO backlog are the primary drivers.', impact: 'OTIF at 68% vs 75% target — 7 point gap. IATF penalty clauses active for automotive customers.', timeline: 'Declining for 6+ months. Oldest overdue: 535 days. Structural issue, not a spike.', confidence: 'high', rec: 'Freeze new order commitments. Expedite Sakthi Auto. MD-level calls for Toshiba, Rotzler, Bull Machine.' },
+    hyps: [{ r: 'H1', c: 'h1', t: 'Production capacity insufficient for committed order book', e: 'WO completion at 7.5% — fleet cannot absorb current load.' }, { r: 'H2', c: 'h2', t: 'Supplier delays starving production input', e: '3 repeat-offender vendors missing dates for 3+ periods.' }],
+    fvla: { rev: '₹247L', revS: '170 overdue lines', cap: '—', capS: '', mar: '₹5L/day penalty', marS: 'IATF clause active — automotive customers' },
+    acts: [{ t: 'MD-level calls — Toshiba (323d), Rotzler (504d), Bull Machine (535d)', s: 'Overdue order book · ranked by value × delay days' }, { t: 'Freeze new BTPL WO releases', s: '196 WOs at 8.8% completion' }]
+  },
+  'KPI.OEE': {
+    name: 'OEE — Overall Equipment Effectiveness', proc: 'Production · Machine Performance', sev: 'r', val: '65%', impact: '-10 pts vs target',
+    what: {
+      meas: [{ l: 'Current', v: '65%', c: 'r' }, { l: 'Target', v: '75%', c: 'g' }, { l: 'Gap', v: '-10 pts', c: 'r' }],
+      table: { h: ['Machine', 'OEE', 'Downtime', 'Status'], r: [['HMC01', '35.6%', '13,081 min', 'Critical'], ['HMC02', '35.9%', '13,081 min', 'Critical'], ['VTL06', '44.9%', '14,793 min', 'Poor'], ['VMC05', '49.6%', '14,534 min', 'Poor'], ['VTL04', '52.0%', '12,383 min', 'Low']], c: ['', 'r', '', ''] }
+    },
+    why: { cause: 'Fleet machine efficiency at 43.4%. Setting time consuming 130,075 minutes — 53.6% of all non-productive time. No-Operator downtime adding 22,339 minutes.', impact: '4,042 hours of non-productive time. OEE at 65% vs 75% target — 10 point gap.', timeline: 'Below 60% fleet-wide since October 2025. Structural capacity shortfall.', confidence: 'high', rec: 'Initiate SMED programme for top 5 machine-operation combos. Pre-shift operator check-in protocol.' },
+    hyps: [{ r: 'H1', c: 'h1', t: 'Setting time dominance — no pre-staging', e: '130,075 min setting = 53.6% of losses.' }, { r: 'H2', c: 'h2', t: 'No-Operator scheduling gap', e: '22,339 min with machine ready but no operator.' }],
+    fvla: { rev: '—', revS: '', cap: '₹77L', capS: '4,042 hrs idle machine overhead', mar: '0.6% recoverable', marS: 'No-Operator category alone' },
+    acts: [{ t: 'SMED programme — top 5 machine-operation combos', s: 'Setting = 130,075 min · largest recoverable loss' }, { t: 'Pre-shift operator check-in protocol', s: 'No Operator = 22,339 min · immediately recoverable' }]
+  },
+  'KPI.WC': {
+    name: 'Working Capital Days', proc: 'Finance · Capital Efficiency', sev: 'a', val: '105d', impact: '+30 days vs target',
+    what: {
+      meas: [{ l: 'Current', v: '105d', c: 'a' }, { l: 'Target', v: '75d', c: 'g' }, { l: 'Gap', v: '+30 days', c: 'a' }],
+      table: { h: ['Component', 'Value', 'Days', 'Status'], r: [['WIP on floor', '₹38L', '+18d', 'Warning'], ['Idle machine overhead', '₹22L', '+8d', 'Warning'], ['Excess raw material', '₹6L', '+4d', 'Normal'], ['Subcon holds', '₹11L', '+3d', 'Warning']], c: ['', 'a', 'a', ''] }
+    },
+    why: { cause: '₹77L capital locked in non-productive assets. WIP recovering at less than 10% per period. Idle machine overhead absorbing ₹22L with zero output.', impact: 'Working capital at 105 days vs 75-day target. ₹38L in stalled WIP. Cash cycle extended by 30 days.', timeline: 'Build-up since October 2025. Mirrors WO backlog accumulation.', confidence: 'high', rec: 'SMED audit on VTL-06/HMC-02 to release ₹38L trapped WIP. Operator scheduling to reduce idle overhead.' },
+    hyps: [{ r: 'H1', c: 'h1', t: 'WIP conversion rate too low', e: 'Fleet efficiency 43.4% — WIP converts at less than half designed rate.' }, { r: 'H2', c: 'h2', t: 'Idle overhead absorption inflating capital days', e: '₹22L absorbed with zero output — inflates working capital calculation.' }],
+    fvla: { rev: '—', revS: '', cap: '₹77L', capS: '₹38L WIP + ₹22L idle + ₹11L subcon + ₹6L excess RM', mar: '—', marS: '' },
+    acts: [{ t: 'SMED audit on VTL-06/HMC-02 this weekend', s: '₹38L trapped WIP · highest recovery opportunity' }, { t: 'Review subcon holds — 4 single-source operations', s: '₹11L locked · alternate vendor qualification needed' }]
+  },
 };
 
 export const RC_ITEMS = [

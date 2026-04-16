@@ -25,7 +25,7 @@ export const ProfileOverlay = ({ isOpen, onClose, userEmail, roleData }) => {
             {roleData?.urole || 'Chief Executive Officer'}
           </div>
           <div className="profile-email">
-            {userEmail || 'alagan.s@veejei.com'}
+            {userEmail || 'alagan.s@acmaindustries.com'}
           </div>
 
           <div className="profile-sep"></div>
