@@ -7,7 +7,7 @@ import AlertsPanel from './AlertsPanel';
 import ActionTracker from './ActionTracker';
 import { useApp } from '../../context/AppContext';
 
-export default function Topbar({ leftPanelOpen, toggleLeftPanel, currentRole, roleData, showToast, openSettings, openProfile, onSignOut, openPanel, openTeams }) {
+export default function Topbar({ leftPanelOpen, toggleLeftPanel, currentRole, roleData, showToast, openSettings, openProfile, onSignOut, openPanel, openTeams, openBrief }) {
   const [alertsOpen, setAlertsOpen] = useState(false);
   const [trackerOpen, setTrackerOpen] = useState(false);
   const { trackedActions, integrations } = useApp();
@@ -71,8 +71,7 @@ export default function Topbar({ leftPanelOpen, toggleLeftPanel, currentRole, ro
             </div>
           )}
 
-          {/* Action Tracker */}
-          <div
+          {/* Action Tracker */}          <div
             className="tb-icon-btn"
             onClick={() => { setTrackerOpen(o => !o); setAlertsOpen(false); }}
             title="Action Tracker"
@@ -113,6 +112,16 @@ export default function Topbar({ leftPanelOpen, toggleLeftPanel, currentRole, ro
               fontFamily: 'var(--f-body)', fontSize: '8px', fontWeight: 800,
               color: '#fff', padding: '0 3px',
             }}>{ALERT_COUNT}</span>
+          </div>
+
+          {/* Brief button — right of alert */}
+          <div
+            onClick={openBrief}
+            className="tb-icon-btn"
+            title="Executive Brief"
+            style={{ fontFamily: 'var(--f-body)', fontSize: '11px', fontWeight: 700, color: 'rgba(255,255,255,0.85)', width: 'auto', padding: '0 12px', letterSpacing: '.02em' }}
+          >
+            Brief
           </div>
 
           <TopbarUser

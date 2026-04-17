@@ -166,7 +166,7 @@ export default function App() {
   }
 
   if (authStatus === 'loading') {
-    return <LoadingScreen onLoadingComplete={() => { setAuthStatus('dashboard'); setShowExecBrief(true); }} />;
+    return <LoadingScreen onLoadingComplete={() => setAuthStatus('dashboard')} />;
   }
 
   const dashboardStyle = {
@@ -195,6 +195,7 @@ export default function App() {
           onSignOut={() => { setUserEmail(''); setAuthStatus('login'); }}
           openPanel={openPanel}
           openTeams={() => setTeamsOpen(true)}
+          openBrief={() => { setShowExecBrief(true); }}
         />
 
         <LeftPanel

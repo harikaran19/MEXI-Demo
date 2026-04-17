@@ -8,19 +8,16 @@ const THEME = {
   p: { topBar: '#0D9488', label: '#0A6E64', val: '#0A6E64', deltaBg: '#E6FBF8', deltaBd: '#99E6DE', deltaColor: '#0A6E64' },
 };
 
-export default function BizImpactGrid({ openBrief, openBizCard }) {
+export default function BizImpactGrid({ openBizCard }) {
   return (
     <div style={{ padding: '12px 14px 0', flexShrink: 0 }}>
 
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '7px', fontFamily: 'var(--f-body)', fontSize: '11px', fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--ink-3)' }}>
           <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: 'var(--critical)', flexShrink: 0 }} />
           Business Impact
         </span>
-        <div onClick={openBrief} style={{ fontFamily: 'var(--f-body)', fontSize: '10px', fontWeight: 700, color: 'var(--primary-dark)', background: 'var(--accent-5)', border: '1.5px solid var(--primary-bd)', borderRadius: 'var(--r-pill)', padding: '3px 16px', cursor: 'pointer' }}>
-          Brief
-        </div>
       </div>
 
       {/* Cards — equal height via align-items stretch */}
